@@ -6,94 +6,240 @@
 <html>
 <head>
     <title>ExamOra - Attendance Management</title>
-
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-          rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
 
     <style>
         body {
-            background: #f4f6fa;
+            background: #f3f5fb;
             font-family: Arial, sans-serif;
+            color: #26324b;
         }
 
-        .main-content {
+        .container-fluid {
             padding: 30px;
         }
 
-        .attendance-card {
+        .card {
+            border: 0;
+            border-radius: 16px;
+            box-shadow: 0 5px 20px #26324b0d;
+        }
+
+        .stat {
+            padding: 23px;
             background: white;
-            padding: 25px;
-            border-radius: 12px;
-            margin-bottom: 25px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            border-radius: 15px;
+            min-height: 140px;
+            box-shadow: 0 5px 20px #26324b0d;
+        }
+
+        .stat i {
+            font-size: 27px;
+            color: #6554df;
+        }
+
+        .stat h3 {
+            font-weight: 800;
+            margin-top: 12px;
+            color: #5145dc;
         }
 
         .page-title {
+            font-weight: 800;
+        }
+
+        .section-title {
             font-weight: 700;
-            margin-bottom: 25px;
+            margin-bottom: 20px;
+        }
+
+        .btn-primary {
+            background: #5145dc;
+            border: 0;
+        }
+
+        .btn-primary:hover {
+            background: #4034bd;
+        }
+
+        .form-control, .form-select {
+            padding: 11px;
+            border-radius: 9px;
         }
 
         .table th {
-            background: #f0f2f7;
+            background: #212529;
+            color: white;
+            white-space: nowrap;
         }
 
-        .badge-present { background: #198754; }
-        .badge-absent { background: #dc3545; }
-        .badge-late { background: #fd7e14; }
-        .badge-leave { background: #6c757d; }
+        .status-badge {
+            padding: 7px 12px;
+            border-radius: 7px;
+            font-size: 12px;
+        }
+
+        @media(max-width: 768px) {
+            .container-fluid {
+                padding: 15px;
+            }
+        }
     </style>
 </head>
 
 <body>
 
-<div class="container-fluid main-content">
+<div class="container-fluid">
 
-    <h2 class="page-title">Attendance Management</h2>
+    <!-- PAGE HEADER -->
+    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+        <div>
+            <h2 class="page-title">Attendance Management</h2>
+            <p class="text-secondary">
+                Add, update, delete and manage student attendance.
+            </p>
+        </div>
 
+        <a href="${pageContext.request.contextPath}/dashboard"
+           class="btn btn-primary">
+            <i class="bi bi-arrow-left"></i> Back to Dashboard
+        </a>
+    </div>
+
+    <!-- SUCCESS MESSAGE -->
     <c:if test="${not empty success}">
-        <div class="alert alert-success">${success}</div>
+        <div class="alert alert-success alert-dismissible fade show">
+            <c:out value="${success}"/>
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
     </c:if>
 
+    <!-- ERROR MESSAGE -->
     <c:if test="${not empty error}">
-        <div class="alert alert-danger">${error}</div>
+        <div class="alert alert-danger alert-dismissible fade show">
+            <c:out value="${error}"/>
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
     </c:if>
 
-    <!-- ADD / UPDATE FORM -->
 
-    <div class="attendance-card">
+    <!-- ================================= -->
+    <!-- ATTENDANCE STATISTICS -->
+    <!-- ================================= -->
 
-        <h4>
+    <c:set var="totalStudentsCount" value="0"/>
+    <c:set var="presentTotal" value="0"/>
+    <c:set var="absentTotal" value="0"/>
+    <c:set var="lateTotal" value="0"/>
+
+    <c:forEach items="${students}" var="s">
+        <c:set var="totalStudentsCount"
+               value="${totalStudentsCount + 1}"/>
+    </c:forEach>
+
+    <c:forEach items="${attendanceList}" var="a">
+
+        <c:if test="${a.status == 'PRESENT'}">
+            <c:set var="presentTotal"
+                   value="${presentTotal + 1}"/>
+        </c:if>
+
+        <c:if test="${a.status == 'ABSENT'}">
+            <c:set var="absentTotal"
+                   value="${absentTotal + 1}"/>
+        </c:if>
+
+        <c:if test="${a.status == 'LATE'}">
+            <c:set var="lateTotal"
+                   value="${lateTotal + 1}"/>
+        </c:if>
+
+    </c:forEach>
+
+    <c:set var="percentage" value="0"/>
+
+    <c:if test="${not empty attendanceList}">
+        <c:set var="percentage"
+               value="${presentTotal * 100 / attendanceList.size()}"/>
+    </c:if>
+
+
+    <div class="row g-3 mb-4">
+
+        <div class="col-md-3">
+            <div class="stat">
+                <i class="bi bi-people"></i>
+                <h3>${totalStudentsCount}</h3>
+                <span>Total Students</span>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="stat">
+                <i class="bi bi-check-circle text-success"></i>
+                <h3>${presentTotal}</h3>
+                <span>Present</span>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="stat">
+                <i class="bi bi-x-circle text-danger"></i>
+                <h3>${absentTotal}</h3>
+                <span>Absent</span>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="stat">
+                <i class="bi bi-percent text-warning"></i>
+                <h3>${percentage}%</h3>
+                <span>Attendance Percentage</span>
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- ================================= -->
+    <!-- ADD / UPDATE ATTENDANCE FORM -->
+    <!-- ================================= -->
+
+    <div class="card p-4 mb-4">
+
+        <h4 class="section-title">
+            <i class="bi bi-plus-circle text-primary"></i>
+
             <c:choose>
                 <c:when test="${not empty attendance.id}">
                     Update Attendance
                 </c:when>
                 <c:otherwise>
-                    Add Attendance
+                    Add New Attendance
                 </c:otherwise>
             </c:choose>
         </h4>
 
         <c:choose>
             <c:when test="${not empty attendance.id}">
-                <form method="post"
-                      action="${pageContext.request.contextPath}/attendance/update/${attendance.id}">
+                <form action="${pageContext.request.contextPath}/attendance/update/${attendance.id}"
+                      method="post">
             </c:when>
+
             <c:otherwise>
-                <form method="post"
-                      action="${pageContext.request.contextPath}/attendance/save">
+                <form action="${pageContext.request.contextPath}/attendance/save"
+                      method="post">
             </c:otherwise>
         </c:choose>
 
-            <input type="hidden"
-                   name="${_csrf.parameterName}"
-                   value="${_csrf.token}">
+            <div class="row g-3">
 
-            <div class="row mt-3">
-
-                <div class="col-md-4 mb-3">
-                    <label class="form-label">Select Student</label>
+                <!-- STUDENT -->
+                <div class="col-md-4">
+                    <label class="form-label fw-bold">Student</label>
 
                     <select name="studentId" class="form-select" required>
                         <option value="">Select Student</option>
@@ -103,14 +249,16 @@
                                 <c:if test="${not empty attendance.student and attendance.student.id == s.id}">
                                     selected
                                 </c:if>>
-                                ${s.studentName}
+                                <c:out value="${s.studentName}"/>
                             </option>
                         </c:forEach>
+
                     </select>
                 </div>
 
-                <div class="col-md-4 mb-3">
-                    <label class="form-label">Select Batch</label>
+                <!-- BATCH -->
+                <div class="col-md-4">
+                    <label class="form-label fw-bold">Batch</label>
 
                     <select name="batchId" class="form-select" required>
                         <option value="">Select Batch</option>
@@ -120,14 +268,16 @@
                                 <c:if test="${not empty attendance.batch and attendance.batch.id == b.id}">
                                     selected
                                 </c:if>>
-                                ${b.batchName}
+                                <c:out value="${b.batchName}"/>
                             </option>
                         </c:forEach>
+
                     </select>
                 </div>
 
-                <div class="col-md-4 mb-3">
-                    <label class="form-label">Attendance Date</label>
+                <!-- DATE -->
+                <div class="col-md-4">
+                    <label class="form-label fw-bold">Attendance Date</label>
 
                     <input type="date"
                            name="attendanceDate"
@@ -136,8 +286,9 @@
                            required>
                 </div>
 
-                <div class="col-md-4 mb-3">
-                    <label class="form-label">Attendance Status</label>
+                <!-- STATUS -->
+                <div class="col-md-6">
+                    <label class="form-label fw-bold">Status</label>
 
                     <select name="status" class="form-select" required>
                         <option value="">Select Status</option>
@@ -156,16 +307,12 @@
                             <c:if test="${attendance.status == 'LATE'}">selected</c:if>>
                             Late
                         </option>
-
-                        <option value="LEAVE"
-                            <c:if test="${attendance.status == 'LEAVE'}">selected</c:if>>
-                            Leave
-                        </option>
                     </select>
                 </div>
 
-                <div class="col-md-8 mb-3">
-                    <label class="form-label">Remarks</label>
+                <!-- REMARKS -->
+                <div class="col-md-6">
+                    <label class="form-label fw-bold">Remarks</label>
 
                     <input type="text"
                            name="remarks"
@@ -174,81 +321,111 @@
                            placeholder="Enter remarks">
                 </div>
 
+                <!-- BUTTONS -->
+                <div class="col-12">
+
+                    <button type="submit" class="btn btn-primary px-4">
+
+                        <c:choose>
+                            <c:when test="${not empty attendance.id}">
+                                <i class="bi bi-pencil-square"></i>
+                                Update Attendance
+                            </c:when>
+
+                            <c:otherwise>
+                                <i class="bi bi-plus-circle"></i>
+                                Add Attendance
+                            </c:otherwise>
+                        </c:choose>
+
+                    </button>
+
+                    <button type="reset" class="btn btn-secondary px-4">
+                        Clear
+                    </button>
+
+                    <c:if test="${not empty attendance.id}">
+                        <a href="${pageContext.request.contextPath}/attendance"
+                           class="btn btn-outline-secondary">
+                            Cancel
+                        </a>
+                    </c:if>
+
+                </div>
+
             </div>
-
-            <button type="submit" class="btn btn-primary">
-                <c:choose>
-                    <c:when test="${not empty attendance.id}">
-                        Update Attendance
-                    </c:when>
-                    <c:otherwise>
-                        Save Attendance
-                    </c:otherwise>
-                </c:choose>
-            </button>
-
-            <c:if test="${not empty attendance.id}">
-                <a href="${pageContext.request.contextPath}/attendance"
-                   class="btn btn-secondary">
-                    Cancel
-                </a>
-            </c:if>
-
         </form>
+
     </div>
 
-    <!-- SEARCH FORM -->
 
-    <div class="attendance-card">
+    <!-- ================================= -->
+    <!-- ATTENDANCE RECORDS -->
+    <!-- ================================= -->
 
-        <h4>Search Attendance</h4>
+    <div class="card p-4">
 
-        <form method="get"
-              action="${pageContext.request.contextPath}/attendance/search"
-              class="row mt-3">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
 
-            <div class="col-md-4 mb-2">
-                <label class="form-label">Date</label>
-                <input type="date" name="date"
-                       value="${searchDate}"
-                       class="form-control">
+            <h4 class="section-title mb-0">
+                Attendance Records
+            </h4>
+
+            <span class="badge bg-primary">
+                Database Records
+            </span>
+
+        </div>
+
+
+        <!-- SEARCH FORM -->
+        <form action="${pageContext.request.contextPath}/attendance/search"
+              method="get"
+              class="row g-3 mb-4">
+
+            <div class="col-md-5">
+                <input type="date"
+                       name="date"
+                       class="form-control"
+                       value="${param.date}">
             </div>
 
-            <div class="col-md-4 mb-2">
-                <label class="form-label">Status</label>
-
+            <div class="col-md-5">
                 <select name="status" class="form-select">
+
                     <option value="">All Status</option>
-                    <option value="PRESENT">Present</option>
-                    <option value="ABSENT">Absent</option>
-                    <option value="LATE">Late</option>
-                    <option value="LEAVE">Leave</option>
+
+                    <option value="PRESENT"
+                        <c:if test="${param.status == 'PRESENT'}">selected</c:if>>
+                        Present
+                    </option>
+
+                    <option value="ABSENT"
+                        <c:if test="${param.status == 'ABSENT'}">selected</c:if>>
+                        Absent
+                    </option>
+
+                    <option value="LATE"
+                        <c:if test="${param.status == 'LATE'}">selected</c:if>>
+                        Late
+                    </option>
+
                 </select>
             </div>
 
-            <div class="col-md-4 mb-2 d-flex align-items-end">
-                <button class="btn btn-primary me-2" type="submit">
-                    Search
+            <div class="col-md-2">
+                <button type="submit" class="btn btn-primary w-100">
+                    <i class="bi bi-search"></i> Search
                 </button>
-
-                <a href="${pageContext.request.contextPath}/attendance"
-                   class="btn btn-secondary">
-                    Reset
-                </a>
             </div>
 
         </form>
-    </div>
 
-    <!-- ATTENDANCE TABLE -->
 
-    <div class="attendance-card">
+        <!-- RECORD TABLE -->
+        <div class="table-responsive">
 
-        <h4>Attendance Records</h4>
-
-        <div class="table-responsive mt-3">
-
-            <table class="table table-bordered table-hover">
+            <table class="table table-bordered table-hover align-middle">
 
                 <thead>
                     <tr>
@@ -258,7 +435,7 @@
                         <th>Date</th>
                         <th>Status</th>
                         <th>Remarks</th>
-                        <th>Action</th>
+                        <th>Actions</th>
                     </tr>
                 </thead>
 
@@ -267,70 +444,118 @@
                     <c:forEach items="${attendanceList}" var="a">
 
                         <tr>
-                            <td>${a.id}</td>
-                            <td>${a.student.studentName}</td>
-                            <td>${a.batch.batchName}</td>
-                            <td>${a.attendanceDate}</td>
 
                             <td>
+                                <c:out value="${a.id}"/>
+                            </td>
+
+                            <td>
+                                <c:out value="${a.student.studentName}"/>
+                            </td>
+
+                            <td>
+                                <c:out value="${a.batch.batchName}"/>
+                            </td>
+
+                            <td>
+                                <c:out value="${a.attendanceDate}"/>
+                            </td>
+
+                            <td>
+
                                 <c:choose>
-                                    <c:when test="${a.status == 'PRESENT'}">
-                                        <span class="badge badge-present">Present</span>
-                                    </c:when>
-                                    <c:when test="${a.status == 'ABSENT'}">
-                                        <span class="badge badge-absent">Absent</span>
-                                    </c:when>
-                                    <c:when test="${a.status == 'LATE'}">
-                                        <span class="badge badge-late">Late</span>
-                                    </c:when>
-                                    <c:otherwise>
-                                        <span class="badge badge-leave">Leave</span>
-                                    </c:otherwise>
-                                </c:choose>
-                            </td>
 
-                            <td>${a.remarks}</td>
+                                    <c:when test="${a.status == 'PRESENT'}">
+                                        <span class="badge bg-success status-badge">
+                                            Present
+                                        </span>
+                                    </c:when>
+
+                                    <c:when test="${a.status == 'ABSENT'}">
+                                        <span class="badge bg-danger status-badge">
+                                            Absent
+                                        </span>
+                                    </c:when>
+
+                                    <c:otherwise>
+                                        <span class="badge bg-warning text-dark status-badge">
+                                            <c:out value="${a.status}"/>
+                                        </span>
+                                    </c:otherwise>
+
+                                </c:choose>
+
+                            </td>
 
                             <td>
-                                <a href="${pageContext.request.contextPath}/attendance/edit/${a.id}"
-                                   class="btn btn-sm btn-warning">
-                                    Edit
-                                </a>
-
-                                <form method="post"
-                                      action="${pageContext.request.contextPath}/attendance/delete/${a.id}"
-                                      style="display:inline;">
-
-                                    <input type="hidden"
-                                           name="${_csrf.parameterName}"
-                                           value="${_csrf.token}">
-
-                                    <button type="submit"
-                                            class="btn btn-sm btn-danger"
-                                            onclick="return confirm('Delete this attendance record?')">
-                                        Delete
-                                    </button>
-                                </form>
+                                <c:out value="${a.remarks}"/>
                             </td>
+
+                            <td>
+
+                                <div class="d-flex gap-2">
+
+                                    <!-- EDIT -->
+                                    <a href="${pageContext.request.contextPath}/attendance/edit/${a.id}"
+                                       class="btn btn-sm btn-warning">
+                                        <i class="bi bi-pencil-square"></i>
+                                    </a>
+
+                                    <!-- DELETE -->
+                                    <form action="${pageContext.request.contextPath}/attendance/delete/${a.id}"
+                                          method="post"
+                                          onsubmit="return confirm('Are you sure you want to delete this attendance record?');">
+
+                                        <button type="submit"
+                                                class="btn btn-sm btn-danger">
+                                            <i class="bi bi-trash"></i>
+                                        </button>
+
+                                    </form>
+
+                                </div>
+
+                            </td>
+
                         </tr>
 
                     </c:forEach>
 
+
+                    <!-- EMPTY RECORDS -->
                     <c:if test="${empty attendanceList}">
+
                         <tr>
-                            <td colspan="7" class="text-center">
-                                No attendance records found.
+                            <td colspan="7"
+                                class="text-center text-secondary py-4">
+
+                                <i class="bi bi-inbox fs-3 d-block mb-2"></i>
+
+                                No attendance records available.
+
                             </td>
                         </tr>
+
                     </c:if>
 
                 </tbody>
+
             </table>
 
         </div>
+
+    </div>
+
+
+    <!-- FOOTER -->
+    <div class="text-center text-secondary mt-4">
+        © 2026 ExamOra. All Rights Reserved.
     </div>
 
 </div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
 </body>
 </html>

@@ -5,384 +5,377 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>ExamOra - Students</title>
+    <title>ExamOra - Student Management</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
 
     <style>
-        * { box-sizing: border-box; }
-
         body {
             margin: 0;
-            background: #f4f6fb;
             font-family: Arial, sans-serif;
+            background: #f3f4fc;
+            color: #252b35;
         }
 
-        .admin-layout { display: flex; min-height: 100vh; }
-
-        .admin-sidebar {
-            width: 280px;
-            min-height: 100vh;
-            background: #111c36;
-            color: white;
-            flex-shrink: 0;
-        }
-
-        .sidebar-profile {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            padding: 22px;
-            border-bottom: 1px solid #28334e;
-        }
-
-        .admin-avatar {
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            background: linear-gradient(135deg,#8065ef,#5540d8);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 22px;
-            font-weight: bold;
-        }
-
-        .sidebar-section { padding: 15px; }
-        .sidebar-section h4 {
-            color: #8795b0;
-            font-size: 12px;
-            letter-spacing: 2px;
-            margin: 15px 10px;
-        }
-
-        .sidebar-menu {
-            background: #1e2b47;
-            border-radius: 16px;
-            padding: 8px;
-        }
-
-        .sidebar-menu a {
-            display: flex;
-            align-items: center;
-            gap: 16px;
-            padding: 16px;
-            margin-bottom: 5px;
-            border-radius: 12px;
-            text-decoration: none;
-            color: #c2cde0;
-            font-size: 15px;
-            font-weight: 600;
-        }
-
-        .sidebar-menu a:hover,
-        .sidebar-menu a.active {
-            background: #5945e6;
-            color: white;
-        }
-
-        .sidebar-menu i { font-size: 21px; width: 22px; }
-
-        .main-content {
-            flex: 1;
-            min-width: 0;
+        .main {
             padding: 30px;
+            margin: auto;
+            max-width: 1700px;
         }
 
-        .card-box {
+        .heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 27px;
+            gap: 15px;
+        }
+
+        .heading h2 {
+            font-size: 36px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .heading p {
+            color: #77808d;
+            font-size: 17px;
+        }
+
+        .stat-card, .content-card {
             background: white;
-            padding: 22px;
-            margin: 20px 0;
-            border-radius: 12px;
-            box-shadow: 0 2px 10px #00000010;
+            border-radius: 15px;
+            padding: 23px;
+            box-shadow: 0 4px 15px rgba(0,0,0,.04);
         }
 
-        .stats { display: flex; gap: 15px; flex-wrap: wrap; }
-        .stat {
-            flex: 1;
-            min-width: 150px;
-            background: white;
-            padding: 18px;
-            border-radius: 10px;
+        .stat-card h2 {
+            color: #6250d8;
+            font-size: 38px;
+            margin-top: 12px;
         }
 
-        input, select {
-            width: 100%;
-            padding: 11px;
-            margin: 7px 0 14px;
-            border: 1px solid #ddd;
-            border-radius: 6px;
+        .stat-card h5 {
+            font-weight: 500;
         }
 
-        .table-wrap { overflow-x: auto; }
-
-        table {
-            width: 100%;
-            min-width: 750px;
-            border-collapse: collapse;
+        .content-card {
+            margin-top: 25px;
+            padding: 27px;
         }
 
-        th, td {
-            padding: 13px;
-            border-bottom: 1px solid #eee;
-            text-align: left;
+        .content-card h3 {
+            font-size: 25px;
+            margin-bottom: 25px;
         }
 
-        th { background: #f1f3f9; }
-
-        .message {
-            padding: 12px;
-            background: #e1f5e8;
-            margin: 10px 0;
+        .table th {
+            background: #212529;
+            color: white;
+            padding: 14px 10px;
         }
 
-        .error {
-            padding: 12px;
-            background: #ffe5e5;
-            margin: 10px 0;
+        .table td {
+            padding: 13px 10px;
+            vertical-align: middle;
         }
 
-        @media(max-width: 700px) {
-            .admin-layout { flex-direction: column; }
-            .admin-sidebar { width: 100%; min-height: auto; }
-            .main-content { padding: 15px; }
+        .status-active {
+            background: #198754;
+            color: white;
+        }
+
+        .status-inactive {
+            background: #dc3545;
+            color: white;
+        }
+
+        .search-box {
+            margin-bottom: 20px;
+        }
+
+        .search-box input {
+            height: 47px;
+        }
+
+        .btn-primary {
+            background: #1671ed;
+            border-color: #1671ed;
+        }
+
+        .btn-primary:hover {
+            background: #075ac8;
+        }
+
+        @media(max-width:768px) {
+            .main { padding: 15px; }
+            .heading h2 { font-size: 25px; }
+            .heading p { font-size: 14px; }
+            .content-card { padding: 15px; }
+            .heading { align-items: flex-start; }
         }
     </style>
 </head>
 
 <body>
 
-<c:set var="currentPath" value="${pageContext.request.servletPath}" />
+<div class="main">
 
-<div class="admin-layout">
-
-    <aside class="admin-sidebar">
-
-        <div class="sidebar-profile">
-            <div class="admin-avatar">A</div>
-            <div>
-                <h3>Admin</h3>
-                <p>ExamOra Management</p>
-            </div>
-        </div>
-
-        <div class="sidebar-section">
-            <h4>ACADEMIC</h4>
-
-            <div class="sidebar-menu">
-
-                <a href="${pageContext.request.contextPath}/dashboard">
-                    <i class="bi bi-grid"></i> Dashboard
-                </a>
-
-                <a href="${pageContext.request.contextPath}/students"
-                   class="active">
-                    <i class="bi bi-mortarboard"></i> Students
-                </a>
-
-                <a href="${pageContext.request.contextPath}/batches">
-                    <i class="bi bi-layers"></i> Batches
-                </a>
-
-                <a href="${pageContext.request.contextPath}/attendance">
-                    <i class="bi bi-clipboard-check"></i> Attendance
-                </a>
-
-                <a href="${pageContext.request.contextPath}/teaching-mode">
-                    <i class="bi bi-easel"></i> Teaching Mode
-                </a>
-
-            </div>
-        </div>
-
-        <div class="sidebar-section">
-            <h4>FINANCE</h4>
-
-            <div class="sidebar-menu">
-                <a href="${pageContext.request.contextPath}/fees">
-                    <i class="bi bi-currency-rupee"></i> Fees
-                </a>
-                <a href="${pageContext.request.contextPath}/fee-plans">
-                    <i class="bi bi-wallet2"></i> Fee Plans
-                </a>
-                <a href="${pageContext.request.contextPath}/payroll">
-                    <i class="bi bi-credit-card"></i> Payroll
-                </a>
-                <a href="${pageContext.request.contextPath}/expenses">
-                    <i class="bi bi-graph-down"></i> Expenses
-                </a>
-            </div>
-        </div>
-
-    </aside>
-
-    <main class="main-content">
-
-        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+    <!-- PAGE HEADING -->
+    <div class="heading">
+        <div>
             <h2>Student Management</h2>
-            <a class="btn btn-primary"
-               href="${pageContext.request.contextPath}/dashboard">
-                Back to Dashboard
+            <p>Manage and view student information.</p>
+        </div>
+
+        <div class="d-flex gap-2">
+            <a href="${pageContext.request.contextPath}/dashboard"
+               class="btn btn-primary btn-lg">
+                <i class="bi bi-arrow-left"></i> Back to Dashboard
             </a>
         </div>
+    </div>
 
-        <c:if test="${not empty success}">
-            <div class="message">${success}</div>
-        </c:if>
+    <!-- ALERT MESSAGES -->
+    <c:if test="${not empty success}">
+        <div class="alert alert-success alert-dismissible fade show">
+            <i class="bi bi-check-circle"></i> ${success}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    </c:if>
 
-        <c:if test="${not empty error}">
-            <div class="error">${error}</div>
-        </c:if>
+    <c:if test="${not empty error}">
+        <div class="alert alert-danger alert-dismissible fade show">
+            ${error}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    </c:if>
 
-        <div class="stats">
-            <div class="stat">
+    <!-- STATISTICS -->
+    <div class="row g-3">
+
+        <div class="col-md-4">
+            <div class="stat-card">
                 <h5>Total Students</h5>
                 <h2>${totalStudents}</h2>
             </div>
-            <div class="stat">
+        </div>
+
+        <div class="col-md-4">
+            <div class="stat-card">
                 <h5>Active Students</h5>
                 <h2>${activeStudents}</h2>
             </div>
-            <div class="stat">
-                <h5>New Students Today</h5>
-                <h2>${newStudents}</h2>
+        </div>
+
+        <div class="col-md-4">
+            <div class="stat-card">
+                <h5>Inactive Students</h5>
+                <h2>${totalStudents - activeStudents}</h2>
             </div>
         </div>
 
-        <!-- ADD STUDENT -->
-        <div class="card-box">
-            <h4>Add New Student</h4>
+    </div>
+
+    <!-- STUDENT TABLE -->
+    <div class="content-card">
+
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+            <h3 class="mb-0">All Students</h3>
+
+            <button class="btn btn-primary"
+                    data-bs-toggle="modal"
+                    data-bs-target="#addStudentModal">
+                <i class="bi bi-plus-lg"></i> Add Student
+            </button>
+        </div>
+
+        <!-- SEARCH -->
+        <form action="${pageContext.request.contextPath}/students/search"
+              method="get" class="search-box">
+
+            <div class="input-group">
+                <input type="text"
+                       name="name"
+                       class="form-control"
+                       placeholder="Search by student name..."
+                       value="${searchName}">
+
+                <button class="btn btn-primary" type="submit">
+                    <i class="bi bi-search"></i> Search
+                </button>
+
+                <a href="${pageContext.request.contextPath}/students"
+                   class="btn btn-secondary">
+                    Reset
+                </a>
+            </div>
+        </form>
+
+        <!-- TABLE -->
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover">
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Course</th>
+                        <th>Status</th>
+                        <th style="min-width:150px;">Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <c:forEach var="student" items="${students}">
+                        <tr>
+                            <td>${student.id}</td>
+                            <td class="fw-semibold">${student.studentName}</td>
+                            <td>${student.email}</td>
+                            <td>${student.course}</td>
+
+                            <td>
+                                <c:choose>
+                                    <c:when test="${student.status == 'ACTIVE'}">
+                                        <span class="badge status-active">Active</span>
+                                    </c:when>
+                                    <c:otherwise>
+                                        <span class="badge status-inactive">Inactive</span>
+                                    </c:otherwise>
+                                </c:choose>
+                            </td>
+
+                            <td>
+                                <!-- UPDATE -->
+                                <a href="${pageContext.request.contextPath}/students/edit/${student.id}"
+                                   class="btn btn-sm btn-outline-primary"
+                                   title="Edit Student">
+                                    <i class="bi bi-pencil-square"></i>
+                                </a>
+
+                                <!-- DELETE -->
+                                <form action="${pageContext.request.contextPath}/students/delete/${student.id}"
+                                      method="post"
+                                      class="d-inline"
+                                      onsubmit="return confirm('Are you sure you want to delete this student?');">
+
+                                    <button type="submit"
+                                            class="btn btn-sm btn-outline-danger"
+                                            title="Delete Student">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    </c:forEach>
+
+                    <c:if test="${empty students}">
+                        <tr>
+                            <td colspan="6" class="text-center py-5 text-secondary">
+                                <i class="bi bi-people fs-1 d-block mb-2"></i>
+                                No students found.
+                            </td>
+                        </tr>
+                    </c:if>
+
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ADD STUDENT MODAL -->
+<div class="modal fade" id="addStudentModal" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
 
             <form action="${pageContext.request.contextPath}/students/save"
                   method="post">
 
-                <input type="hidden"
-                       name="${_csrf.parameterName}"
-                       value="${_csrf.token}">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold">
+                        <i class="bi bi-person-plus"></i> Add New Student
+                    </h5>
+                    <button type="button" class="btn-close"
+                            data-bs-dismiss="modal"></button>
+                </div>
 
-                <label>Student Name</label>
-                <input type="text" name="studentName"
-                       placeholder="Enter student name" required>
+                <div class="modal-body">
+                    <div class="row g-3">
 
-                <label>Email</label>
-                <input type="email" name="email"
-                       placeholder="Enter email" required>
+                        <div class="col-md-6">
+                            <label class="form-label">Student Name</label>
+                            <input type="text" name="studentName"
+                                   class="form-control" required>
+                        </div>
 
-                <label>Phone</label>
-                <input type="text" name="phone"
-                       placeholder="Enter phone number" required>
+                        <div class="col-md-6">
+                            <label class="form-label">Email</label>
+                            <input type="email" name="email"
+                                   class="form-control" required>
+                        </div>
 
-                <label>Gender</label>
-                <select name="gender" required>
-                    <option value="">Select Gender</option>
-                    <option value="Male">Male</option>
-                    <option value="Female">Female</option>
-                    <option value="Other">Other</option>
-                </select>
+                        <div class="col-md-6">
+                            <label class="form-label">Phone</label>
+                            <input type="text" name="phone"
+                                   class="form-control">
+                        </div>
 
-                <label>Course</label>
-                <input type="text" name="course"
-                       placeholder="Enter course" required>
+                        <div class="col-md-6">
+                            <label class="form-label">Gender</label>
+                            <select name="gender" class="form-select">
+                                <option value="">Select Gender</option>
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
 
-                <label>Status</label>
-                <select name="status">
-                    <option value="Active">Active</option>
-                    <option value="Inactive">Inactive</option>
-                </select>
+                        <div class="col-md-6">
+                            <label class="form-label">Course</label>
+                            <select name="course" class="form-select" required>
+                                <option value="">Select Course</option>
+                                <option value="Java">Java</option>
+                                <option value="Python">Python</option>
+                                <option value="C Programming">C Programming</option>
+                                <option value="Full Stack">Full Stack</option>
+                                <option value="Spring Boot">Spring Boot</option>
+                                <option value="Web Development">Web Development</option>
+                            </select>
+                        </div>
 
-                <button class="btn btn-primary" type="submit">
-                    Save Student
-                </button>
+                        <div class="col-md-6">
+                            <label class="form-label">Status</label>
+                            <select name="status" class="form-select" required>
+                                <option value="ACTIVE">Active</option>
+                                <option value="INACTIVE">Inactive</option>
+                            </select>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary"
+                            data-bs-dismiss="modal">Cancel</button>
+
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-save"></i> Save Student
+                    </button>
+                </div>
+
             </form>
         </div>
-
-        <!-- SEARCH -->
-        <div class="card-box">
-            <h4>Search Students</h4>
-
-            <form action="${pageContext.request.contextPath}/students/search"
-                  method="get">
-                <input type="text" name="name"
-                       value="${searchName}"
-                       placeholder="Search by student name">
-
-                <button class="btn btn-primary" type="submit">Search</button>
-
-                <a class="btn btn-secondary"
-                   href="${pageContext.request.contextPath}/students">
-                    Show All
-                </a>
-            </form>
-        </div>
-
-        <!-- STUDENT TABLE -->
-        <div class="card-box">
-            <h4>All Students</h4>
-
-            <div class="table-wrap">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>ID</th>
-                            <th>Name</th>
-                            <th>Email</th>
-                            <th>Phone</th>
-                            <th>Gender</th>
-                            <th>Course</th>
-                            <th>Status</th>
-                            <th>Actions</th>
-                        </tr>
-                    </thead>
-
-                    <tbody>
-                        <c:forEach var="s" items="${students}">
-                            <tr>
-                                <td>${s.id}</td>
-                                <td>${s.studentName}</td>
-                                <td>${s.email}</td>
-                                <td>${s.phone}</td>
-                                <td>${s.gender}</td>
-                                <td>${s.course}</td>
-                                <td>${s.status}</td>
-
-                                <td>
-                                    <a class="btn btn-success btn-sm"
-                                       href="${pageContext.request.contextPath}/students/edit/${s.id}">
-                                        Edit
-                                    </a>
-
-                                    <form action="${pageContext.request.contextPath}/students/delete/${s.id}"
-                                          method="post"
-                                          style="display:inline"
-                                          onsubmit="return confirm('Delete this student?');">
-
-                                        <input type="hidden"
-                                               name="${_csrf.parameterName}"
-                                               value="${_csrf.token}">
-
-                                        <button class="btn btn-danger btn-sm"
-                                                type="submit">
-                                            Delete
-                                        </button>
-                                    </form>
-                                </td>
-                            </tr>
-                        </c:forEach>
-
-                        <c:if test="${empty students}">
-                            <tr>
-                                <td colspan="8">No students found.</td>
-                            </tr>
-                        </c:if>
-                    </tbody>
-                </table>
-            </div>
-        </div>
-
-    </main>
+    </div>
 </div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
 </body>
 </html>

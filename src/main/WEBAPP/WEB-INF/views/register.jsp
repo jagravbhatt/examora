@@ -1,167 +1,254 @@
-```jsp
-<%@ page language="java" contentType="text/html; charset=UTF-8"
-    pageEncoding="UTF-8"%>
+
+<%@ page contentType="text/html;charset=UTF-8" language="java" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
 
 <!DOCTYPE html>
 <html>
 <head>
-<meta charset="UTF-8">
-<title>Register Page</title>
 
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-rel="stylesheet">
+    <title>ExamOra - Create Account</title>
 
-<style>
-body {
-    background: linear-gradient(135deg, #667eea, #764ba2);
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-family: Arial, sans-serif;
-    padding: 20px;
-}
+    <meta name="viewport" content="width=device-width, initial-scale=1">
 
-.register-box {
-    background: white;
-    padding: 35px;
-    border-radius: 15px;
-    width: 420px;
-    box-shadow: 0px 10px 30px rgba(0,0,0,0.3);
-}
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
 
-.register-box h2 {
-    text-align: center;
-    color: #5a4fcf;
-    font-weight: bold;
-    margin-bottom: 10px;
-}
+    <style>
 
-.subtitle {
-    text-align: center;
-    color: gray;
-    margin-bottom: 25px;
-}
+        * {
+            box-sizing: border-box;
+        }
 
-.form-control {
-    height: 43px;
-    border-radius: 8px;
-    margin-bottom: 15px;
-}
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+            padding: 25px 12px;
+        }
 
-.btn-register {
-    width: 100%;
-    height: 45px;
-    background: #667eea;
-    color: white;
-    border: none;
-    border-radius: 8px;
-    font-size: 17px;
-    font-weight: bold;
-}
+        .register-container {
+            background: white;
+            width: 100%;
+            max-width: 525px;
+            padding: 35px 45px;
+            border-radius: 15px;
+            box-shadow: 0 10px 35px rgba(0,0,0,0.15);
+        }
 
-.btn-register:hover {
-    background: #5145cd;
-    color: white;
-}
+        .register-title {
+            text-align: center;
+            color: #5949c7;
+            font-size: 38px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
 
-a {
-    color: #667eea;
-    text-decoration: none;
-}
+        .register-subtitle {
+            text-align: center;
+            color: #888;
+            font-size: 18px;
+            margin-bottom: 32px;
+        }
 
-a:hover {
-    text-decoration: underline;
-}
+        .form-label {
+            font-size: 18px;
+            color: #333;
+            margin-bottom: 10px;
+        }
 
-.bottom-link {
-    text-align: center;
-    margin-top: 20px;
-}
-</style>
+        .form-control,
+        .form-select {
+            height: 54px;
+            border-radius: 10px;
+            font-size: 17px;
+            padding: 10px 15px;
+            margin-bottom: 18px;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 0.15rem rgba(102,126,234,.20);
+        }
+
+        .register-btn {
+            width: 100%;
+            height: 55px;
+            background: #667eea;
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-size: 19px;
+            font-weight: bold;
+            margin-top: 3px;
+        }
+
+        .register-btn:hover {
+            background: #5145bd;
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 27px;
+            font-size: 17px;
+        }
+
+        .login-link a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+
+        @media(max-width: 576px) {
+
+            .register-container {
+                padding: 30px 22px;
+            }
+
+            .register-title {
+                font-size: 31px;
+            }
+
+        }
+
+    </style>
 
 </head>
 
 <body>
 
-<div class="register-box">
+<div class="register-container">
 
-    <h2>Create Account</h2>
+    <!-- HEADING -->
 
-    <p class="subtitle">Register your new account</p>
+    <h1 class="register-title">Create Account</h1>
+
+    <p class="register-subtitle">
+        Register your new account
+    </p>
+
+    <!-- SUCCESS MESSAGE -->
+
+    <c:if test="${not empty success}">
+        <div class="alert alert-success">
+            <c:out value="${success}"/>
+        </div>
+    </c:if>
+
+    <!-- ERROR MESSAGE -->
+
+    <c:if test="${not empty error}">
+        <div class="alert alert-danger">
+            <c:out value="${error}"/>
+        </div>
+    </c:if>
+
+    <!-- REGISTRATION FORM -->
 
     <form action="${pageContext.request.contextPath}/register"
           method="post">
 
+        <!-- FULL NAME -->
+
         <label class="form-label">Full Name</label>
+
         <input type="text"
-               name="name"
+               name="fullName"
                class="form-control"
                placeholder="Enter Full Name"
                required>
 
+        <!-- USERNAME -->
+
         <label class="form-label">Username</label>
+
         <input type="text"
                name="username"
                class="form-control"
                placeholder="Enter Username"
                required>
 
+        <!-- ROLE -->
+
+        <label class="form-label">Register As</label>
+
+        <select name="role"
+                class="form-select"
+                required>
+
+            <option value="STUDENT">Student</option>
+
+            <option value="FACULTY">Faculty</option>
+
+        </select>
+
+        <!-- EMAIL -->
+
         <label class="form-label">Email Address</label>
+
         <input type="email"
                name="email"
                class="form-control"
-               placeholder="Enter Email"
+               placeholder="Enter Email Address"
                required>
+
+        <!-- PASSWORD -->
 
         <label class="form-label">Password</label>
+
         <input type="password"
                name="password"
-               id="password"
                class="form-control"
                placeholder="Enter Password"
-               minlength="6"
+               minlength="8"
                required>
+
+        <!-- CONFIRM PASSWORD -->
 
         <label class="form-label">Confirm Password</label>
+
         <input type="password"
                name="confirmPassword"
-               id="confirmPassword"
                class="form-control"
                placeholder="Confirm Password"
-               minlength="6"
+               minlength="8"
                required>
 
-        <button type="submit" class="btn-register">
+        <!-- CSRF TOKEN -->
+
+        <input type="hidden"
+               name="${_csrf.parameterName}"
+               value="${_csrf.token}">
+
+        <!-- REGISTER BUTTON -->
+
+        <button type="submit" class="register-btn">
             Register
         </button>
 
     </form>
 
-    <div class="bottom-link">
-        <p>Already have an account?
-            <a href="${pageContext.request.contextPath}/">
-                Login Here
-            </a>
-        </p>
+    <!-- LOGIN LINK -->
+
+    <div class="login-link">
+
+        Already have an account?
+
+        <a href="${pageContext.request.contextPath}/login">
+            Login Here
+        </a>
+
     </div>
 
 </div>
 
-<script>
-document.querySelector("form").addEventListener("submit", function(e) {
-
-    var password = document.getElementById("password").value;
-    var confirmPassword = document.getElementById("confirmPassword").value;
-
-    if (password !== confirmPassword) {
-        e.preventDefault();
-        alert("Password and Confirm Password do not match!");
-    }
-
-});
-</script>
-
 </body>
 </html>
-```

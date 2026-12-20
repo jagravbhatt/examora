@@ -11,61 +11,72 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
           rel="stylesheet">
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
-          rel="stylesheet">
-
     <style>
         body {
-            background: #f5f6fa;
+            background: #f4f6f9;
             font-family: Arial, sans-serif;
         }
 
+        .sidebar {
+            min-height: 100vh;
+            background: #172554;
+            color: white;
+            padding: 25px 15px;
+        }
+
+        .sidebar h3 {
+            font-weight: bold;
+            margin-bottom: 30px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 12px;
+            margin-bottom: 8px;
+            border-radius: 6px;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: #2563eb;
+        }
+
         .main-content {
-            margin-left: 250px;
             padding: 30px;
         }
 
-        .page-title {
-            font-weight: 700;
-            color: #202b46;
-        }
-
         .stat-card {
-            background: white;
-            padding: 22px;
-            border-radius: 14px;
-            box-shadow: 0 3px 15px rgba(0,0,0,.05);
-            height: 100%;
+            border: none;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 3px 12px rgba(0,0,0,.06);
         }
 
-        .stat-icon {
-            width: 48px;
-            height: 48px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 12px;
-            font-size: 23px;
-            background: #edf1ff;
-            color: #536dfe;
+        .stat-card h6 {
+            color: #64748b;
+        }
+
+        .stat-card h3 {
+            font-weight: bold;
         }
 
         .content-card {
             background: white;
             padding: 25px;
-            border-radius: 14px;
-            box-shadow: 0 3px 15px rgba(0,0,0,.05);
-            margin-top: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,.05);
+            margin-bottom: 25px;
         }
 
-        .form-control, .form-select {
-            padding: 11px;
-            border-radius: 8px;
+        .form-label {
+            font-weight: 600;
         }
 
         .table th {
-            background: #f4f6fb;
-            color: #46516a;
+            background: #172554;
+            color: white;
             white-space: nowrap;
         }
 
@@ -73,31 +84,12 @@
             vertical-align: middle;
         }
 
-        .status {
-            padding: 6px 12px;
-            border-radius: 20px;
-            font-size: 12px;
-            font-weight: 600;
-        }
+        @media(max-width: 768px) {
+            .sidebar {
+                min-height: auto;
+            }
 
-        .PAID {
-            background: #d9f8e6;
-            color: #16834b;
-        }
-
-        .PENDING {
-            background: #ffe2e2;
-            color: #d12d2d;
-        }
-
-        .PARTIAL {
-            background: #fff0ce;
-            color: #a66a00;
-        }
-
-        @media(max-width: 900px) {
             .main-content {
-                margin-left: 0;
                 padding: 15px;
             }
         }
@@ -106,318 +98,489 @@
 
 <body>
 
-<%@ include file="sidebar.jsp" %>
+<div class="container-fluid">
+    <div class="row">
 
-<div class="main-content">
+        <!-- SIDEBAR -->
+        <div class="col-md-2 sidebar">
+            <h3>ExamOra</h3>
 
-    <!-- HEADER -->
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <div>
-            <h2 class="page-title">
-                <i class="bi bi-wallet2"></i> Fees Management
-            </h2>
-            <p class="text-muted">
-                Manage student fees and payment records.
-            </p>
+            <a href="${pageContext.request.contextPath}/dashboard">
+                Dashboard
+            </a>
+
+            <a href="${pageContext.request.contextPath}/student/dashboard">
+                Students
+            </a>
+
+            <a href="${pageContext.request.contextPath}/fees" class="active">
+                Fees Management
+            </a>
+
+            <a href="${pageContext.request.contextPath}/exams">
+                Exams
+            </a>
+
+            <a href="${pageContext.request.contextPath}/login">
+                Logout
+            </a>
         </div>
 
-        <button class="btn btn-primary"
-                onclick="document.getElementById('feeForm').scrollIntoView({behavior:'smooth'})">
-            <i class="bi bi-plus-lg"></i> Add Fee
-        </button>
-    </div>
+        <!-- MAIN CONTENT -->
+        <div class="col-md-10 main-content">
 
-    <!-- MESSAGES -->
-    <c:if test="${param.success == 'true'}">
-        <div class="alert alert-success">
-            Fee record saved successfully!
-        </div>
-    </c:if>
-
-    <c:if test="${param.deleted == 'true'}">
-        <div class="alert alert-success">
-            Fee record deleted successfully!
-        </div>
-    </c:if>
-
-    <!-- STATISTICS -->
-    <div class="row g-3">
-
-        <div class="col-md-4 col-lg-3">
-            <div class="stat-card">
-                <div class="stat-icon">
-                    <i class="bi bi-cash-stack"></i>
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <h2>Fees Management</h2>
+                    <p class="text-muted">Manage student fees and payments</p>
                 </div>
-                <p class="text-muted mt-3 mb-1">Total Collection</p>
-                <h4>₹ ${totalCollection}</h4>
             </div>
-        </div>
 
-        <div class="col-md-4 col-lg-3">
-            <div class="stat-card">
-                <div class="stat-icon">
-                    <i class="bi bi-clock-history"></i>
+            <!-- MESSAGE -->
+            <div id="message"></div>
+
+            <!-- STATISTICS -->
+            <div class="row g-3 mb-4">
+
+                <div class="col-md-3">
+                    <div class="stat-card bg-white">
+                        <h6>Total Fees</h6>
+                        <h3 id="totalFees">₹0</h3>
+                    </div>
                 </div>
-                <p class="text-muted mt-3 mb-1">Pending Collection</p>
-                <h4>₹ ${pendingCollection}</h4>
-            </div>
-        </div>
 
-        <div class="col-md-4 col-lg-3">
-            <div class="stat-card">
-                <div class="stat-icon">
-                    <i class="bi bi-people"></i>
+                <div class="col-md-3">
+                    <div class="stat-card bg-white">
+                        <h6>Total Collection</h6>
+                        <h3 class="text-success" id="totalCollection">₹0</h3>
+                    </div>
                 </div>
-                <p class="text-muted mt-3 mb-1">Total Records</p>
-                <h4>${totalRecords}</h4>
-            </div>
-        </div>
 
-        <div class="col-md-4 col-lg-3">
-            <div class="stat-card">
-                <div class="stat-icon">
-                    <i class="bi bi-check-circle"></i>
+                <div class="col-md-3">
+                    <div class="stat-card bg-white">
+                        <h6>Pending Collection</h6>
+                        <h3 class="text-danger" id="pendingCollection">₹0</h3>
+                    </div>
                 </div>
-                <p class="text-muted mt-3 mb-1">Paid Records</p>
-                <h4>${paidRecords}</h4>
+
+                <div class="col-md-3">
+                    <div class="stat-card bg-white">
+                        <h6>Total Records</h6>
+                        <h3 id="totalRecords">0</h3>
+                    </div>
+                </div>
+
             </div>
-        </div>
 
-    </div>
+            <!-- ADD FEE FORM -->
+            <div class="content-card">
 
-    <!-- ADD / EDIT FORM -->
-    <div class="content-card" id="feeForm">
+                <h4 class="mb-4" id="formTitle">Add Student Fees</h4>
 
-        <h5 class="mb-4">
-            <i class="bi bi-pencil-square"></i>
-            <c:choose>
-                <c:when test="${not empty fee.id}">
-                    Edit Fee Details
-                </c:when>
-                <c:otherwise>
-                    Add New Fee
-                </c:otherwise>
-            </c:choose>
-        </h5>
+                <form id="feeForm">
 
-        <form action="${pageContext.request.contextPath}/fees/save"
-              method="post">
+                    <input type="hidden" id="feeId">
 
-            <input type="hidden" name="id" value="${fee.id}">
+                    <div class="row g-3">
 
-            <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Student Name</label>
+                            <input type="text"
+                                   class="form-control"
+                                   id="studentName"
+                                   placeholder="Enter student name"
+                                   required>
+                        </div>
 
-                <div class="col-md-6">
-                    <label class="form-label">Student Name</label>
+                        <div class="col-md-6">
+                            <label class="form-label">Course</label>
+                            <input type="text"
+                                   class="form-control"
+                                   id="course"
+                                   placeholder="Enter course"
+                                   required>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label class="form-label">Total Fees (₹)</label>
+                            <input type="number"
+                                   class="form-control"
+                                   id="totalFeesInput"
+                                   min="0.01"
+                                   step="0.01"
+                                   placeholder="Enter total fees"
+                                   required>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label class="form-label">Paid Amount (₹)</label>
+                            <input type="number"
+                                   class="form-control"
+                                   id="paidAmount"
+                                   min="0"
+                                   step="0.01"
+                                   placeholder="Enter paid amount"
+                                   required>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label class="form-label">Payment Date</label>
+                            <input type="date"
+                                   class="form-control"
+                                   id="paymentDate"
+                                   required>
+                        </div>
+
+                        <div class="col-md-12">
+                            <label class="form-label">Remarks</label>
+                            <textarea class="form-control"
+                                      id="remarks"
+                                      rows="2"
+                                      placeholder="Enter remarks"></textarea>
+                        </div>
+
+                        <div class="col-md-12">
+                            <button type="submit"
+                                    class="btn btn-primary"
+                                    id="submitBtn">
+                                Add Fee
+                            </button>
+
+                            <button type="button"
+                                    class="btn btn-secondary"
+                                    onclick="resetForm()">
+                                Reset
+                            </button>
+                        </div>
+
+                    </div>
+
+                </form>
+            </div>
+
+            <!-- FEE RECORDS -->
+            <div class="content-card">
+
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h4>Student Fee Records</h4>
+
                     <input type="text"
-                           name="studentName"
                            class="form-control"
-                           value="${fee.studentName}"
-                           placeholder="Enter student name"
-                           required>
+                           id="search"
+                           placeholder="Search student or course..."
+                           style="max-width:280px;">
                 </div>
 
-                <div class="col-md-6">
-                    <label class="form-label">Course</label>
-                    <input type="text"
-                           name="course"
-                           class="form-control"
-                           value="${fee.course}"
-                           placeholder="Enter course name"
-                           required>
-                </div>
+                <div class="table-responsive">
 
-                <div class="col-md-4">
-                    <label class="form-label">Total Fees (₹)</label>
-                    <input type="number"
-                           name="totalFees"
-                           class="form-control"
-                           value="${fee.totalFees}"
-                           min="0"
-                           step="0.01"
-                           required>
-                </div>
+                    <table class="table table-bordered table-hover">
 
-                <div class="col-md-4">
-                    <label class="form-label">Paid Amount (₹)</label>
-                    <input type="number"
-                           name="paidAmount"
-                           class="form-control"
-                           value="${fee.paidAmount}"
-                           min="0"
-                           step="0.01"
-                           required>
-                </div>
+                        <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Student</th>
+                            <th>Course</th>
+                            <th>Total Fees</th>
+                            <th>Paid</th>
+                            <th>Pending</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                            <th>Remarks</th>
+                            <th>Action</th>
+                        </tr>
+                        </thead>
 
-                <div class="col-md-4">
-                    <label class="form-label">Payment Date</label>
-                    <input type="date"
-                           name="paymentDate"
-                           class="form-control"
-                           value="${fee.paymentDate}"
-                           required>
-                </div>
+                        <tbody id="feeTable">
+                        </tbody>
 
-                <div class="col-md-6">
-                    <label class="form-label">Payment Mode</label>
-                    <select name="paymentMode" class="form-select" required>
-                        <option value="">Select Payment Mode</option>
+                    </table>
 
-                        <option value="Cash"
-                            ${fee.paymentMode == 'Cash' ? 'selected' : ''}>
-                            Cash
-                        </option>
-
-                        <option value="UPI"
-                            ${fee.paymentMode == 'UPI' ? 'selected' : ''}>
-                            UPI
-                        </option>
-
-                        <option value="Bank Transfer"
-                            ${fee.paymentMode == 'Bank Transfer' ? 'selected' : ''}>
-                            Bank Transfer
-                        </option>
-
-                        <option value="Card"
-                            ${fee.paymentMode == 'Card' ? 'selected' : ''}>
-                            Card
-                        </option>
-                    </select>
-                </div>
-
-                <div class="col-md-6">
-                    <label class="form-label">Remarks</label>
-                    <input type="text"
-                           name="remarks"
-                           class="form-control"
-                           value="${fee.remarks}"
-                           placeholder="Enter remarks">
                 </div>
 
             </div>
 
-            <div class="mt-4">
-
-                <button type="submit" class="btn btn-primary px-4">
-                    <i class="bi bi-save"></i> Save Fee
-                </button>
-
-                <a href="${pageContext.request.contextPath}/fees"
-                   class="btn btn-secondary px-4">
-                    Cancel
-                </a>
-
-            </div>
-
-        </form>
-    </div>
-
-    <!-- SEARCH -->
-    <div class="content-card">
-
-        <div class="d-flex justify-content-between align-items-center mb-3">
-            <h5>Fee Payment Records</h5>
-
-            <form action="${pageContext.request.contextPath}/fees/search"
-                  method="get" class="d-flex gap-2">
-
-                <input type="text"
-                       name="name"
-                       class="form-control"
-                       placeholder="Search student name..."
-                       required>
-
-                <button class="btn btn-primary">
-                    <i class="bi bi-search"></i>
-                </button>
-
-            </form>
-        </div>
-
-        <div class="table-responsive">
-
-            <table class="table table-hover">
-
-                <thead>
-                <tr>
-                    <th>ID</th>
-                    <th>Student</th>
-                    <th>Course</th>
-                    <th>Total Fees</th>
-                    <th>Paid</th>
-                    <th>Pending</th>
-                    <th>Date</th>
-                    <th>Mode</th>
-                    <th>Status</th>
-                    <th>Actions</th>
-                </tr>
-                </thead>
-
-                <tbody>
-
-                <c:forEach var="f" items="${fees}">
-
-                    <tr>
-
-                        <td>${f.id}</td>
-
-                        <td>
-                            <strong>${f.studentName}</strong>
-                        </td>
-
-                        <td>${f.course}</td>
-
-                        <td>₹ ${f.totalFees}</td>
-
-                        <td>₹ ${f.paidAmount}</td>
-
-                        <td>₹ ${f.pendingAmount}</td>
-
-                        <td>${f.paymentDate}</td>
-
-                        <td>${f.paymentMode}</td>
-
-                        <td>
-                            <span class="status ${f.status}">
-                                ${f.status}
-                            </span>
-                        </td>
-
-                        <td>
-                            <a href="${pageContext.request.contextPath}/fees/edit/${f.id}"
-                               class="btn btn-sm btn-warning">
-                                <i class="bi bi-pencil"></i>
-                            </a>
-
-                            <a href="${pageContext.request.contextPath}/fees/delete/${f.id}"
-                               class="btn btn-sm btn-danger"
-                               onclick="return confirm('Are you sure you want to delete this fee record?')">
-                                <i class="bi bi-trash"></i>
-                            </a>
-                        </td>
-
-                    </tr>
-
-                </c:forEach>
-
-                <c:if test="${empty fees}">
-                    <tr>
-                        <td colspan="10" class="text-center text-muted py-4">
-                            No fee records found.
-                        </td>
-                    </tr>
-                </c:if>
-
-                </tbody>
-
-            </table>
-
         </div>
     </div>
-
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+<script>
+
+    // LOAD DATA FROM BROWSER STORAGE
+    let fees = JSON.parse(localStorage.getItem("examoraFees") || "[]");
+
+    // SAVE DATA
+    function storeFees() {
+        localStorage.setItem("examoraFees", JSON.stringify(fees));
+    }
+
+    // FORMAT CURRENCY
+    function money(amount) {
+        return "₹" + Number(amount || 0).toLocaleString("en-IN", {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        });
+    }
+
+    // PREVENT HTML INJECTION
+    function escapeHTML(value) {
+        return String(value == null ? "" : value).replace(/[&<>"']/g, function(char) {
+            return {
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;"
+            }[char];
+        });
+    }
+
+    // PAYMENT STATUS
+    function statusOf(fee) {
+        let total = Number(fee.total);
+        let paid = Number(fee.paid);
+
+        if (paid >= total) {
+            return "Paid";
+        }
+
+        if (paid === 0) {
+            return "Pending";
+        }
+
+        return "Partial";
+    }
+
+    // SHOW MESSAGE
+    function showMessage(message, type) {
+        document.getElementById("message").innerHTML =
+            "<div class='alert alert-" + type + "'>" +
+            escapeHTML(message) +
+            "</div>";
+    }
+
+    // DISPLAY FEE RECORDS
+    function displayFees() {
+
+        let tbody = document.getElementById("feeTable");
+        let keyword = document.getElementById("search").value.toLowerCase();
+
+        tbody.innerHTML = "";
+
+        let filtered = fees.filter(function(f) {
+            return String(f.student).toLowerCase().includes(keyword) ||
+                   String(f.course).toLowerCase().includes(keyword);
+        });
+
+        filtered.forEach(function(f) {
+
+            let total = Number(f.total);
+            let paid = Number(f.paid);
+            let pending = total - paid;
+
+            let status = statusOf(f);
+
+            let badgeClass = "bg-danger";
+
+            if (status === "Paid") {
+                badgeClass = "bg-success";
+            } else if (status === "Partial") {
+                badgeClass = "bg-warning text-dark";
+            }
+
+            let row =
+                "<tr>" +
+
+                "<td>" + f.id + "</td>" +
+
+                "<td>" + escapeHTML(f.student) + "</td>" +
+
+                "<td>" + escapeHTML(f.course) + "</td>" +
+
+                "<td>" + money(total) + "</td>" +
+
+                "<td class='text-success'>" + money(paid) + "</td>" +
+
+                "<td class='text-danger'>" + money(pending) + "</td>" +
+
+                "<td>" + escapeHTML(f.date) + "</td>" +
+
+                "<td><span class='badge " + badgeClass + "'>" +
+                status +
+                "</span></td>" +
+
+                "<td>" + escapeHTML(f.remarks) + "</td>" +
+
+                "<td>" +
+
+                "<button type='button' class='btn btn-warning btn-sm mb-1' onclick='editFee(" +
+                f.id + ")'>Edit</button> " +
+
+                "<button type='button' class='btn btn-danger btn-sm mb-1' onclick='deleteFee(" +
+                f.id + ")'>Delete</button>" +
+
+                "</td>" +
+
+                "</tr>";
+
+            tbody.innerHTML += row;
+
+        });
+
+        if (filtered.length === 0) {
+            tbody.innerHTML =
+                "<tr><td colspan='10' class='text-center text-muted'>" +
+                "No fee records found." +
+                "</td></tr>";
+        }
+
+        updateStatistics();
+    }
+
+    // UPDATE DASHBOARD STATISTICS
+    function updateStatistics() {
+
+        let total = 0;
+        let collection = 0;
+
+        fees.forEach(function(f) {
+            total += Number(f.total);
+            collection += Number(f.paid);
+        });
+
+        document.getElementById("totalFees").innerText = money(total);
+
+        document.getElementById("totalCollection").innerText =
+            money(collection);
+
+        document.getElementById("pendingCollection").innerText =
+            money(total - collection);
+
+        document.getElementById("totalRecords").innerText = fees.length;
+    }
+
+    // ADD OR UPDATE FEE
+    document.getElementById("feeForm").addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        let id = document.getElementById("feeId").value;
+
+        let student = document.getElementById("studentName").value.trim();
+        let course = document.getElementById("course").value.trim();
+
+        let total = Number(document.getElementById("totalFeesInput").value);
+        let paid = Number(document.getElementById("paidAmount").value);
+
+        let date = document.getElementById("paymentDate").value;
+        let remarks = document.getElementById("remarks").value.trim();
+
+        if (!student || !course || !date ||
+            !Number.isFinite(total) || !Number.isFinite(paid) ||
+            total <= 0 || paid < 0 || paid > total) {
+
+            showMessage("Please enter valid fee details. Paid amount cannot exceed total fees.", "danger");
+            return;
+        }
+
+        let fee = {
+            id: id ? Number(id) : Date.now(),
+            student: student,
+            course: course,
+            total: total,
+            paid: paid,
+            date: date,
+            remarks: remarks
+        };
+
+        if (id) {
+
+            let index = fees.findIndex(function(f) {
+                return f.id === Number(id);
+            });
+
+            if (index !== -1) {
+                fees[index] = fee;
+            }
+
+            showMessage("Fee record updated successfully!", "success");
+
+        } else {
+
+            fees.push(fee);
+
+            showMessage("Fee record added successfully!", "success");
+        }
+
+        storeFees();
+        resetForm();
+        displayFees();
+
+    });
+
+    // EDIT FEE
+    function editFee(id) {
+
+        let fee = fees.find(function(f) {
+            return f.id === id;
+        });
+
+        if (!fee) {
+            return;
+        }
+
+        document.getElementById("feeId").value = fee.id;
+        document.getElementById("studentName").value = fee.student;
+        document.getElementById("course").value = fee.course;
+        document.getElementById("totalFeesInput").value = fee.total;
+        document.getElementById("paidAmount").value = fee.paid;
+        document.getElementById("paymentDate").value = fee.date;
+        document.getElementById("remarks").value = fee.remarks;
+
+        document.getElementById("formTitle").innerText = "Update Student Fees";
+        document.getElementById("submitBtn").innerText = "Update Fee";
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+    }
+
+    // DELETE FEE
+    function deleteFee(id) {
+
+        if (confirm("Are you sure you want to delete this fee record?")) {
+
+            fees = fees.filter(function(f) {
+                return f.id !== id;
+            });
+
+            storeFees();
+            displayFees();
+
+            showMessage("Fee record deleted successfully!", "success");
+        }
+    }
+
+    // RESET FORM
+    function resetForm() {
+
+        document.getElementById("feeForm").reset();
+
+        document.getElementById("feeId").value = "";
+
+        document.getElementById("formTitle").innerText = "Add Student Fees";
+
+        document.getElementById("submitBtn").innerText = "Add Fee";
+    }
+
+    // SEARCH
+    document.getElementById("search").addEventListener("input", function() {
+        displayFees();
+    });
+
+    // INITIAL DISPLAY
+    displayFees();
+
 </script>
 
 </body>

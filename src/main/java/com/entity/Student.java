@@ -106,4 +106,24 @@ public class Student {
     public void setCreatedAt(LocalDateTime createdAt) {
         this.createdAt = createdAt;
     }
+
+	public int getTotalClasses() {
+		// TODO Auto-generated method stub
+		return 0;
+	}
+
+	public int getPresentClasses() {
+		// TODO Auto-generated method stub
+		return 0;
+	}
+
+	public int getTotalFees() {
+		// TODO Auto-generated method stub
+		return 0;
+	}
+
+	public int getPaidFees() {
+		// TODO Auto-generated method stub
+		return 0;
+	}
 }

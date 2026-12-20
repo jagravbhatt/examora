@@ -1,157 +1,187 @@
-```jsp
-<%@ page language="java" contentType="text/html; charset=UTF-8"
-    pageEncoding="UTF-8"%>
+
+<%@ page contentType="text/html;charset=UTF-8" language="java" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
 
 <!DOCTYPE html>
 <html>
 <head>
-<meta charset="UTF-8">
-<title>Login Page</title>
+    <title>ExamOra Login</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
 
-<style>
-body {
-    background: linear-gradient(135deg, #667eea, #764ba2);
-    height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-family: Arial, sans-serif;
-}
+    <style>
+        body {
+            background: linear-gradient(135deg, #111e39, #5145df);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+            padding: 15px;
+        }
 
-.login-box {
-    background: white;
-    padding: 40px;
-    border-radius: 15px;
-    width: 400px;
-    box-shadow: 0px 10px 30px rgba(0,0,0,0.3);
-}
+        .login-box {
+            width: 430px;
+            max-width: 100%;
+            background: white;
+            padding: 35px;
+            border-radius: 18px;
+            box-shadow: 0 10px 35px #0003;
+        }
 
-.login-box h2 {
-    text-align: center;
-    color: #5a4fcf;
-    font-weight: bold;
-    margin-bottom: 10px;
-}
+        .logo {
+            color: #5145df;
+            font-size: 30px;
+            font-weight: bold;
+        }
 
-.subtitle {
-    text-align: center;
-    color: gray;
-    margin-bottom: 30px;
-}
+        .role-btn {
+            width: 50%;
+            padding: 13px;
+            border: 1px solid #ddd;
+            background: white;
+            border-radius: 9px;
+            font-weight: bold;
+        }
 
-.form-control {
-    height: 45px;
-    border-radius: 8px;
-    margin-bottom: 18px;
-}
+        .role-btn.active {
+            background: #5145df;
+            color: white;
+        }
 
-.btn-login {
-    width: 100%;
-    height: 45px;
-    background: #667eea;
-    color: white;
-    border: none;
-    border-radius: 8px;
-    font-size: 17px;
-    font-weight: bold;
-}
+        .login-btn {
+            background: #5145df;
+            color: white;
+            width: 100%;
+            padding: 12px;
+        }
 
-.btn-login:hover {
-    background: #5145cd;
-    color: white;
-}
-
-a {
-    color: #667eea;
-    text-decoration: none;
-}
-
-a:hover {
-    text-decoration: underline;
-}
-
-.bottom-link {
-    text-align: center;
-    margin-top: 22px;
-}
-</style>
-
+        .login-btn:hover {
+            background: #4034c5;
+            color: white;
+        }
+    </style>
 </head>
 
 <body>
 
 <div class="login-box">
 
-    <h2>Welcome Back!</h2>
+    <!-- HEADER -->
+    <div class="text-center mb-4">
+        <div class="logo">ExamOra</div>
+        <h4 class="mt-2">Welcome Back!</h4>
+        <p class="text-muted">Select your login type</p>
+    </div>
 
-    <p class="subtitle">Login to your account</p>
+    <!-- ROLE SELECTION -->
+    <div class="d-flex gap-2 mb-4">
 
-    <!-- Login Form -->
+        <button type="button"
+                id="studentBtn"
+                class="role-btn active"
+                onclick="selectRole('STUDENT')">
+            🎓 Student
+        </button>
+
+        <button type="button"
+                id="facultyBtn"
+                class="role-btn"
+                onclick="selectRole('FACULTY')">
+            👨‍🏫 Faculty
+        </button>
+
+    </div>
+
+    <!-- LOGIN FORM -->
     <form action="${pageContext.request.contextPath}/login"
           method="post">
 
-        <label class="form-label">Username</label>
+        <!-- SPRING SECURITY CSRF TOKEN -->
+        <input type="hidden"
+               name="${_csrf.parameterName}"
+               value="${_csrf.token}">
 
-        <input type="text"
-               name="username"
-               class="form-control"
-               placeholder="Enter Username"
-               required>
+        <!-- SELECTED ROLE -->
+        <input type="hidden"
+               name="role"
+               id="role"
+               value="STUDENT">
 
-        <label class="form-label">Password</label>
+        <!-- USERNAME -->
+        <div class="mb-3">
+            <label class="form-label">Username</label>
 
-        <input type="password"
-               name="password"
-               class="form-control"
-               placeholder="Enter Password"
-               required>
-
-        <!-- Forgot Password -->
-        <div class="text-end mb-3">
-
-            <a href="${pageContext.request.contextPath}/forgot-password">
-                Forgot Password?
-            </a>
-
+            <input type="text"
+                   name="username"
+                   class="form-control"
+                   placeholder="Enter username"
+                   autocomplete="username"
+                   required>
         </div>
 
-        <!-- Login Button -->
-        <button type="submit" class="btn-login">
+        <!-- PASSWORD -->
+        <div class="mb-3">
+            <label class="form-label">Password</label>
+
+            <input type="password"
+                   name="password"
+                   class="form-control"
+                   placeholder="Enter password"
+                   autocomplete="current-password"
+                   required>
+        </div>
+
+        <!-- LOGIN BUTTON -->
+        <button type="submit" class="btn login-btn">
             Login
         </button>
 
+        <!-- LOGIN ERROR -->
+        <c:if test="${param.error != null}">
+            <p class="text-danger text-center mt-3">
+                Invalid username or password.
+            </p>
+        </c:if>
+
+        <c:if test="${param.logout != null}">
+            <p class="text-success text-center mt-3">
+                You have been logged out successfully.
+            </p>
+        </c:if>
+
     </form>
 
-    <!-- Error Message -->
-    <%
-        String error = request.getParameter("error");
-        if ("true".equals(error)) {
-    %>
+    <hr>
 
-        <div class="alert alert-danger mt-3 text-center">
-            Invalid Username or Password!
-        </div>
+    <!-- REGISTER LINK -->
+    <div class="text-center">
+        <p>Don't have an account?</p>
 
-    <%
-        }
-    %>
-
-    <!-- Register Link -->
-    <div class="bottom-link">
-
-        <p>Don't have an account?
-            <a href="${pageContext.request.contextPath}/register">
-                Register Now
-            </a>
-        </p>
-
+        <a href="${pageContext.request.contextPath}/register"
+           class="btn btn-outline-primary w-100">
+            Register New Account
+        </a>
     </div>
 
 </div>
 
+<script>
+
+    function selectRole(role) {
+
+        document.getElementById("role").value = role;
+
+        document.getElementById("studentBtn")
+            .classList.toggle("active", role === "STUDENT");
+
+        document.getElementById("facultyBtn")
+            .classList.toggle("active", role === "FACULTY");
+    }
+
+</script>
+
 </body>
 </html>
-```
