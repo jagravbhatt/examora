@@ -3,13 +3,7 @@ package com.entity;
 
 import java.time.LocalDateTime;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.PrePersist;
-import jakarta.persistence.Table;
-import jakarta.persistence.Column;
+import jakarta.persistence.*;
 
 @Entity
 @Table(name = "students")
@@ -30,6 +24,11 @@ public class Student {
     private String status;
 
     private LocalDateTime createdAt;
+
+    // Assigned batch
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "batch_id")
+    private Batch batch;
 
     public Student() {
     }
@@ -107,23 +106,11 @@ public class Student {
         this.createdAt = createdAt;
     }
 
-	public int getTotalClasses() {
-		// TODO Auto-generated method stub
-		return 0;
-	}
+    public Batch getBatch() {
+        return batch;
+    }
 
-	public int getPresentClasses() {
-		// TODO Auto-generated method stub
-		return 0;
-	}
-
-	public int getTotalFees() {
-		// TODO Auto-generated method stub
-		return 0;
-	}
-
-	public int getPaidFees() {
-		// TODO Auto-generated method stub
-		return 0;
-	}
+    public void setBatch(Batch batch) {
+        this.batch = batch;
+    }
 }

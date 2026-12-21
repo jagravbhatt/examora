@@ -1,23 +1,28 @@
+
 package com.repository;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import com.entity.Student;
 
-public interface StudentRepository
-        extends JpaRepository<Student, Long> {
+public interface StudentRepository extends JpaRepository<Student, Long> {
 
-	long countByStatus(String string);
+    long countByStatus(String status);
 
-	long countByCreatedAtBetween(LocalDateTime atStartOfDay, LocalDateTime atStartOfDay2);
+    long countByCreatedAtBetween(
+            LocalDateTime start,
+            LocalDateTime end);
 
-	List<Student> findByStudentNameContainingIgnoreCase(String name);
+    List<Student> findByStudentNameContainingIgnoreCase(String name);
 
-	boolean existsByEmail(String email);
+    boolean existsByEmail(String email);
 
-	
-	boolean existsByEmailAndIdNot(String email, Long id);
+    boolean existsByEmailAndIdNot(String email, Long id);
+
+    // Find actual Student record using registered email
+    Optional<Student> findByEmail(String email);
 }

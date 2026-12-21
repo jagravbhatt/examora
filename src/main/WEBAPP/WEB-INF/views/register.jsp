@@ -1,20 +1,17 @@
-
+```jsp
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 
 <!DOCTYPE html>
 <html>
 <head>
-
     <title>ExamOra - Create Account</title>
-
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
           rel="stylesheet">
 
     <style>
-
         * {
             box-sizing: border-box;
         }
@@ -60,8 +57,7 @@
             margin-bottom: 10px;
         }
 
-        .form-control,
-        .form-select {
+        .form-control, .form-select {
             height: 54px;
             border-radius: 10px;
             font-size: 17px;
@@ -69,8 +65,7 @@
             margin-bottom: 18px;
         }
 
-        .form-control:focus,
-        .form-select:focus {
+        .form-control:focus, .form-select:focus {
             border-color: #667eea;
             box-shadow: 0 0 0 0.15rem rgba(102,126,234,.20);
         }
@@ -108,7 +103,6 @@
         }
 
         @media(max-width: 576px) {
-
             .register-container {
                 padding: 30px 22px;
             }
@@ -116,18 +110,13 @@
             .register-title {
                 font-size: 31px;
             }
-
         }
-
     </style>
-
 </head>
 
 <body>
 
 <div class="register-container">
-
-    <!-- HEADING -->
 
     <h1 class="register-title">Create Account</h1>
 
@@ -135,75 +124,49 @@
         Register your new account
     </p>
 
-    <!-- SUCCESS MESSAGE -->
-
-    <c:if test="${not empty success}">
+    <c:if test="${param.registered == 'true'}">
         <div class="alert alert-success">
-            <c:out value="${success}"/>
+            Registration successful! Please login.
         </div>
     </c:if>
 
-    <!-- ERROR MESSAGE -->
-
-    <c:if test="${not empty error}">
+    <c:if test="${not empty registerError}">
         <div class="alert alert-danger">
-            <c:out value="${error}"/>
+            <c:out value="${registerError}"/>
         </div>
     </c:if>
-
-    <!-- REGISTRATION FORM -->
 
     <form action="${pageContext.request.contextPath}/register"
           method="post">
 
-        <!-- FULL NAME -->
-
         <label class="form-label">Full Name</label>
-
         <input type="text"
                name="fullName"
                class="form-control"
                placeholder="Enter Full Name"
                required>
 
-        <!-- USERNAME -->
-
         <label class="form-label">Username</label>
-
         <input type="text"
                name="username"
                class="form-control"
                placeholder="Enter Username"
                required>
 
-        <!-- ROLE -->
-
         <label class="form-label">Register As</label>
-
-        <select name="role"
-                class="form-select"
-                required>
-
+        <select name="role" class="form-select" required>
             <option value="STUDENT">Student</option>
-
             <option value="FACULTY">Faculty</option>
-
         </select>
 
-        <!-- EMAIL -->
-
         <label class="form-label">Email Address</label>
-
         <input type="email"
                name="email"
                class="form-control"
                placeholder="Enter Email Address"
                required>
 
-        <!-- PASSWORD -->
-
         <label class="form-label">Password</label>
-
         <input type="password"
                name="password"
                class="form-control"
@@ -211,10 +174,7 @@
                minlength="8"
                required>
 
-        <!-- CONFIRM PASSWORD -->
-
         <label class="form-label">Confirm Password</label>
-
         <input type="password"
                name="confirmPassword"
                class="form-control"
@@ -222,33 +182,21 @@
                minlength="8"
                required>
 
-        <!-- CSRF TOKEN -->
-
-        <input type="hidden"
-               name="${_csrf.parameterName}"
-               value="${_csrf.token}">
-
-        <!-- REGISTER BUTTON -->
-
         <button type="submit" class="register-btn">
             Register
         </button>
 
     </form>
 
-    <!-- LOGIN LINK -->
-
     <div class="login-link">
-
         Already have an account?
-
         <a href="${pageContext.request.contextPath}/login">
             Login Here
         </a>
-
     </div>
 
 </div>
 
 </body>
 </html>
+```
