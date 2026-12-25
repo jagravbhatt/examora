@@ -1,7 +1,7 @@
-
 package com.entity;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.time.LocalDate;
 
 import jakarta.persistence.*;
@@ -15,22 +15,62 @@ public class Fee {
     private Long id;
 
     private String studentName;
-
     private String course;
 
-    private BigDecimal totalFees;
+    @Column(precision = 12, scale = 2)
+    private BigDecimal totalFees = BigDecimal.ZERO;
 
-    private BigDecimal paidAmount;
+    @Column(precision = 12, scale = 2)
+    private BigDecimal paidAmount = BigDecimal.ZERO;
 
     private LocalDate paymentDate;
-
     private String paymentMode;
 
     private String status;
 
+    @Column(length = 500)
     private String remarks;
 
     public Fee() {
+    }
+
+    @PrePersist
+    @PreUpdate
+    public void calculateStatus() {
+
+        if (totalFees == null) {
+            totalFees = BigDecimal.ZERO;
+        }
+
+        if (paidAmount == null) {
+            paidAmount = BigDecimal.ZERO;
+        }
+
+        totalFees = totalFees.setScale(2, RoundingMode.HALF_UP);
+        paidAmount = paidAmount.setScale(2, RoundingMode.HALF_UP);
+
+        if (paidAmount.compareTo(BigDecimal.ZERO) <= 0) {
+            status = "PENDING";
+        } else if (paidAmount.compareTo(totalFees) >= 0) {
+            status = "PAID";
+        } else {
+            status = "PARTIAL";
+        }
+    }
+
+    @Transient
+    public BigDecimal getPendingAmount() {
+
+        BigDecimal total = totalFees == null
+                ? BigDecimal.ZERO : totalFees;
+
+        BigDecimal paid = paidAmount == null
+                ? BigDecimal.ZERO : paidAmount;
+
+        BigDecimal pending = total.subtract(paid);
+
+        return pending.max(BigDecimal.ZERO)
+                      .setScale(2, RoundingMode.HALF_UP);
     }
 
     public Long getId() {
@@ -103,16 +143,5 @@ public class Fee {
 
     public void setRemarks(String remarks) {
         this.remarks = remarks;
-    }
-
-    @Transient
-    public BigDecimal getPendingAmount() {
-        BigDecimal total = totalFees == null
-                ? BigDecimal.ZERO : totalFees;
-
-        BigDecimal paid = paidAmount == null
-                ? BigDecimal.ZERO : paidAmount;
-
-        return total.subtract(paid);
     }
 }

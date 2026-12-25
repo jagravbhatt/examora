@@ -2,182 +2,437 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Create New Exam | Testing Institute</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create New Exam | ExamOra</title>
 
-    <!-- Bootstrap 5 -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-          rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
 
-    <!-- Bootstrap Icons -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
-          rel="stylesheet">
+<style>
+* {
+    box-sizing: border-box;
+}
 
-    <style>
-        body {
-            background: #f4f6fb;
-            font-family: Arial, sans-serif;
-            color: #263248;
-        }
+body {
+    margin: 0;
+    background: #f4f6fb;
+    font-family: Arial, sans-serif;
+    color: #263248;
+}
 
-        .page-wrapper {
-            max-width: 850px;
-            margin: 45px auto;
-            padding: 0 15px;
-        }
+/* SIDEBAR */
+.sidebar {
+    width: 255px;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    background: linear-gradient(180deg, #111a36, #172544);
+    color: white;
+    padding: 22px 15px;
+    overflow-y: auto;
+    z-index: 1000;
+    box-shadow: 4px 0 15px rgba(0,0,0,.08);
+}
 
-        .form-card {
-            background: #fff;
-            border-radius: 16px;
-            overflow: hidden;
-            border: none;
-            box-shadow: 0 8px 30px rgba(31, 45, 80, .09);
-        }
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 5px 10px 25px;
+    border-bottom: 1px solid rgba(255,255,255,.12);
+    margin-bottom: 22px;
+}
 
-        .form-header {
-            background: linear-gradient(120deg, #5145dc, #2878f0);
-            color: white;
-            padding: 27px 30px;
-        }
+.brand-icon {
+    width: 43px;
+    height: 43px;
+    border-radius: 12px;
+    background: linear-gradient(135deg,#6256dc,#2878f0);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+}
 
-        .form-header h2 {
-            font-size: 26px;
-            font-weight: 700;
-            margin: 0;
-        }
+.brand h4 {
+    font-size: 21px;
+    margin: 0;
+    font-weight: 700;
+}
 
-        .form-header p {
-            font-size: 13px;
-            margin: 7px 0 0;
-            color: #e5eaff;
-        }
+.brand small {
+    color: #aebbd5;
+    font-size: 11px;
+}
 
-        .form-body {
-            padding: 35px 30px;
-        }
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    background: rgba(255,255,255,.08);
+    border-radius: 12px;
+    margin-bottom: 25px;
+}
 
-        .form-label {
-            font-weight: 600;
-            font-size: 14px;
-            margin-bottom: 9px;
-        }
+.profile-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #6256dc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    flex-shrink: 0;
+}
 
-        .input-group-text {
-            background: #f7f8fc;
-            color: #6256dc;
-            border-color: #e1e5ed;
-            padding: 12px 15px;
-        }
+.profile strong {
+    display: block;
+    font-size: 13px;
+}
 
-        .form-control {
-            border-color: #e1e5ed;
-            padding: 13px 14px;
-            font-size: 14px;
-            border-radius: 8px;
-        }
+.profile small {
+    color: #aebbd5;
+    font-size: 11px;
+}
 
-        .input-group .form-control {
-            border-radius: 0 8px 8px 0;
-        }
+.menu-title {
+    color: #8494b4;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    padding: 10px 12px;
+    text-transform: uppercase;
+}
 
-        .input-group .input-group-text {
-            border-radius: 8px 0 0 8px;
-        }
+.sidebar a {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    color: #cbd5e8;
+    text-decoration: none;
+    padding: 12px 14px;
+    margin-bottom: 5px;
+    border-radius: 9px;
+    font-size: 13px;
+    transition: .25s;
+}
 
-        .form-control:focus {
-            border-color: #6256dc;
-            box-shadow: 0 0 0 .2rem rgba(98,86,220,.10);
-        }
+.sidebar a i {
+    font-size: 17px;
+    width: 20px;
+    flex-shrink: 0;
+}
 
-        .form-section-title {
-            font-size: 15px;
-            font-weight: 700;
-            margin-bottom: 22px;
-            color: #344054;
-        }
+.sidebar a:hover,
+.sidebar a.active {
+    background: linear-gradient(120deg,#5145dc,#2878f0);
+    color: white;
+}
 
-        .save-btn {
-            background: linear-gradient(120deg, #5145dc, #2878f0);
-            color: white;
-            border: none;
-            border-radius: 9px;
-            padding: 14px;
-            font-size: 16px;
-            font-weight: 600;
-            transition: .2s;
-        }
+/* MAIN CONTENT */
+.main-content {
+    margin-left: 255px;
+    padding: 30px;
+    min-height: 100vh;
+}
 
-        .save-btn:hover {
-            color: white;
-            opacity: .92;
-            transform: translateY(-1px);
-        }
+.page-wrapper {
+    max-width: 850px;
+    margin: 15px auto;
+}
 
-        .draft-btn {
-            background: #f0a500;
-            color: white;
-            border: none;
-            border-radius: 9px;
-            padding: 14px;
-            font-size: 16px;
-            font-weight: 600;
-        }
+.form-card {
+    background: #fff;
+    border-radius: 16px;
+    overflow: hidden;
+    border: none;
+    box-shadow: 0 8px 30px rgba(31,45,80,.09);
+}
 
-        .draft-btn:hover {
-            background: #dc9700;
-            color: white;
-        }
+.form-header {
+    background: linear-gradient(120deg,#5145dc,#2878f0);
+    color: white;
+    padding: 27px 30px;
+}
 
-        .back-btn {
-            border: 1px solid #d8deea;
-            background: white;
-            color: #475467;
-            border-radius: 9px;
-            padding: 13px;
-            font-weight: 600;
-            text-decoration: none;
-            display: block;
-            text-align: center;
-        }
+.form-header h2 {
+    font-size: 26px;
+    font-weight: 700;
+    margin: 0;
+}
 
-        .back-btn:hover {
-            background: #f4f6fb;
-            color: #5145dc;
-        }
+.form-header p {
+    font-size: 13px;
+    margin: 7px 0 0;
+    color: #e5eaff;
+}
 
-        .form-footer {
-            border-top: 1px solid #edf0f5;
-            padding-top: 22px;
-            margin-top: 28px;
-        }
+.form-body {
+    padding: 35px 30px;
+}
 
-        .required {
-            color: #dc3545;
-        }
+.form-label {
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 9px;
+}
 
-        @media(max-width: 576px) {
-            .page-wrapper {
-                margin: 20px auto;
-            }
+.input-group-text {
+    background: #f7f8fc;
+    color: #6256dc;
+    border-color: #e1e5ed;
+    padding: 12px 15px;
+}
 
-            .form-header {
-                padding: 22px;
-            }
+.form-control {
+    border-color: #e1e5ed;
+    padding: 13px 14px;
+    font-size: 14px;
+    border-radius: 8px;
+}
 
-            .form-body {
-                padding: 24px 18px;
-            }
+.input-group .form-control {
+    border-radius: 0 8px 8px 0;
+}
 
-            .form-header h2 {
-                font-size: 22px;
-            }
-        }
-    </style>
+.input-group .input-group-text {
+    border-radius: 8px 0 0 8px;
+}
+
+.form-control:focus {
+    border-color: #6256dc;
+    box-shadow: 0 0 0 .2rem rgba(98,86,220,.10);
+}
+
+.form-section-title {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 22px;
+    color: #344054;
+}
+
+.save-btn {
+    background: linear-gradient(120deg,#5145dc,#2878f0);
+    color: white;
+    border: none;
+    border-radius: 9px;
+    padding: 14px;
+    font-size: 16px;
+    font-weight: 600;
+    transition: .2s;
+}
+
+.save-btn:hover {
+    color: white;
+    opacity: .92;
+    transform: translateY(-1px);
+}
+
+.draft-btn {
+    background: #f0a500;
+    color: white;
+    border: none;
+    border-radius: 9px;
+    padding: 14px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.draft-btn:hover {
+    background: #dc9700;
+    color: white;
+}
+
+.back-btn {
+    border: 1px solid #d8deea;
+    background: white;
+    color: #475467;
+    border-radius: 9px;
+    padding: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    display: block;
+    text-align: center;
+}
+
+.back-btn:hover {
+    background: #f4f6fb;
+    color: #5145dc;
+}
+
+.form-footer {
+    border-top: 1px solid #edf0f5;
+    padding-top: 22px;
+    margin-top: 28px;
+}
+
+.required {
+    color: #dc3545;
+}
+
+/* RESPONSIVE SIDEBAR */
+@media(max-width: 900px) {
+    .sidebar {
+        width: 65px;
+        padding: 15px 8px;
+    }
+
+    .brand {
+        justify-content: center;
+        padding: 5px 0 20px;
+    }
+
+    .brand h4,
+    .brand small,
+    .profile div:last-child,
+    .menu-title,
+    .sidebar a span {
+        display: none;
+    }
+
+    .profile {
+        justify-content: center;
+        padding: 8px 0;
+    }
+
+    .sidebar a {
+        justify-content: center;
+        padding: 13px 5px;
+    }
+
+    .sidebar a i {
+        width: auto;
+        font-size: 19px;
+    }
+
+    .main-content {
+        margin-left: 65px;
+        padding: 20px 15px;
+    }
+}
+
+@media(max-width: 576px) {
+    .page-wrapper {
+        margin: 5px auto;
+    }
+
+    .form-header {
+        padding: 22px;
+    }
+
+    .form-body {
+        padding: 24px 18px;
+    }
+
+    .form-header h2 {
+        font-size: 22px;
+    }
+}
+</style>
 </head>
 
 <body>
+
+<!-- ================= SIDEBAR ================= -->
+
+<aside class="sidebar">
+
+    <div class="brand">
+        <div class="brand-icon">
+            <i class="bi bi-mortarboard-fill"></i>
+        </div>
+
+        <div>
+            <h4>ExamOra</h4>
+            <small>The Future of Examinations</small>
+        </div>
+    </div>
+
+    <div class="profile">
+        <div class="profile-avatar">A</div>
+
+        <div>
+            <strong>${empty sessionScope.username ? 'Admin' : sessionScope.username}</strong>
+            <small>Administrator</small>
+        </div>
+    </div>
+
+    <!-- ACADEMIC -->
+    <div class="menu-title">Academic</div>
+
+    <a href="${pageContext.request.contextPath}/dashboard">
+        <i class="bi bi-grid"></i>
+        <span>Dashboard</span>
+    </a>
+
+    <a href="${pageContext.request.contextPath}/students">
+        <i class="bi bi-people"></i>
+        <span>Students</span>
+    </a>
+
+    <a href="${pageContext.request.contextPath}/batches">
+        <i class="bi bi-collection"></i>
+        <span>Batches</span>
+    </a>
+
+    <a href="${pageContext.request.contextPath}/attendance">
+        <i class="bi bi-calendar-check"></i>
+        <span>Attendance</span>
+    </a>
+
+    <!-- FINANCE -->
+    <div class="menu-title">Finance</div>
+
+    <a href="${pageContext.request.contextPath}/fees">
+        <i class="bi bi-wallet2"></i>
+        <span>Fees</span>
+    </a>
+
+    <a href="${pageContext.request.contextPath}/fee-plans">
+        <i class="bi bi-card-list"></i>
+        <span>Fee Plans</span>
+    </a>
+
+    <a href="${pageContext.request.contextPath}/payroll">
+        <i class="bi bi-cash-stack"></i>
+        <span>Payroll</span>
+    </a>
+
+    <a href="${pageContext.request.contextPath}/expenses">
+        <i class="bi bi-receipt"></i>
+        <span>Expenses</span>
+    </a>
+
+    <!-- MANAGEMENT -->
+    <div class="menu-title">Management</div>
+
+    <a href="${pageContext.request.contextPath}/exams" class="active">
+        <i class="bi bi-file-earmark-text"></i>
+        <span>Examinations</span>
+    </a>
+
+    <a href="${pageContext.request.contextPath}/questionbank">
+        <i class="bi bi-journal-bookmark"></i>
+        <span>Question Bank</span>
+    </a>
+
+    <a href="${pageContext.request.contextPath}/reports">
+        <i class="bi bi-bar-chart"></i>
+        <span>Reports</span>
+    </a>
+
+</aside>
+
+<!-- ================= MAIN CONTENT ================= -->
+
+<main class="main-content">
 
 <div class="page-wrapper">
 
@@ -188,7 +443,7 @@
            class="text-decoration-none text-secondary small">
 
             <i class="bi bi-arrow-left"></i>
-            Back to Dashboard
+            Back to <u>Dashboard</u>
 
         </a>
 
@@ -255,7 +510,6 @@
                                maxlength="100">
 
                     </div>
-
                 </div>
 
                 <!-- SUBJECT -->
@@ -279,7 +533,6 @@
                                maxlength="100">
 
                     </div>
-
                 </div>
 
                 <!-- EXAM DATE -->
@@ -300,7 +553,6 @@
                                class="form-control">
 
                     </div>
-
                 </div>
 
                 <!-- DURATION -->
@@ -392,7 +644,7 @@
                                class="back-btn">
 
                                 <i class="bi bi-arrow-left me-2"></i>
-                                Back to Dashboard
+                                Back to <u>Dashboard</u>
 
                             </a>
 
@@ -405,17 +657,17 @@
             </form>
 
         </div>
-
     </div>
 
+    <!-- FOOTER -->
     <p class="text-center text-secondary small mt-4">
-
         <i class="bi bi-shield-check text-success"></i>
-        Testing Institute — Examination Management System
-
+        ExamOra — Examination Management System
     </p>
 
 </div>
+
+</main>
 
 </body>
 </html>

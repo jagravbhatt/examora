@@ -1,27 +1,10 @@
-
 package com.repository;
 
-import com.entity.Expense;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
 
-import java.util.List;
+import com.entity.Expense;
 
+@Repository
 public interface ExpenseRepository extends JpaRepository<Expense, Long> {
-
-    List<Expense>
-    findByExpenseTitleContainingIgnoreCaseOrCategoryContainingIgnoreCaseOrVendorNameContainingIgnoreCaseOrInvoiceNumberContainingIgnoreCase(
-        String title,
-        String category,
-        String vendor,
-        String invoice
-    );
-
-    List<Expense> findByPaymentStatus(String status);
-
-    List<Expense> findByApprovalStatus(String status);
-
-    List<Expense> findByRecurringTrue();
-
-	List<Expense> findByExpenseTitleContainingIgnoreCaseOrCategoryContainingIgnoreCaseOrVendorNameContainingIgnoreCase(
-			String keyword, String keyword2, String keyword3);
 }

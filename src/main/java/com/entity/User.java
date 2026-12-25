@@ -108,4 +108,10 @@ public class User {
                 ", role='" + role + '\'' +
                 '}';
     }
+
+
+	public void setName(String name) {
+		// TODO Auto-generated method stub
+		
+	}
 }

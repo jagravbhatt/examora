@@ -15,6 +15,7 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import com.entity.Student;
 import com.entity.Fee;
 import com.entity.Attendance;
+
 import com.service.StudentService;
 import com.repository.AttendanceRepository;
 import com.repository.ExamRepository;
@@ -42,13 +43,16 @@ public class StudentController {
 
     // STAFF ACCESS
     private boolean hasStaffAccess(HttpSession session) {
+
         String role = (String) session.getAttribute("role");
 
         return "FACULTY".equalsIgnoreCase(role)
                 || "ADMIN".equalsIgnoreCase(role);
     }
 
+    // STUDENT STATISTICS
     private void addStudentStatistics(Model model) {
+
         model.addAttribute("totalStudents",
                 studentService.getTotalStudents());
 
@@ -87,10 +91,14 @@ public class StudentController {
         }
 
         try {
+
             studentService.saveStudent(student);
+
             redirectAttributes.addFlashAttribute(
                     "success", "Student added successfully!");
+
         } catch (IllegalArgumentException e) {
+
             redirectAttributes.addFlashAttribute(
                     "error", e.getMessage());
         }
@@ -111,12 +119,14 @@ public class StudentController {
         }
 
         try {
+
             model.addAttribute("student",
                     studentService.getStudentById(id));
 
             return "student-edit";
 
         } catch (IllegalArgumentException e) {
+
             redirectAttributes.addFlashAttribute(
                     "error", e.getMessage());
 
@@ -137,12 +147,14 @@ public class StudentController {
         }
 
         try {
+
             studentService.updateStudent(id, student);
 
             redirectAttributes.addFlashAttribute(
                     "success", "Student updated successfully!");
 
         } catch (IllegalArgumentException e) {
+
             redirectAttributes.addFlashAttribute(
                     "error", e.getMessage());
         }
@@ -162,12 +174,14 @@ public class StudentController {
         }
 
         try {
+
             studentService.deleteStudent(id);
 
             redirectAttributes.addFlashAttribute(
                     "success", "Student deleted successfully!");
 
         } catch (IllegalArgumentException e) {
+
             redirectAttributes.addFlashAttribute(
                     "error", e.getMessage());
         }
@@ -199,19 +213,28 @@ public class StudentController {
     // GET LOGGED-IN STUDENT
     private Student getLoggedInStudent(HttpSession session) {
 
-        String role = (String) session.getAttribute("role");
+        // Accept the session role used by student authentication.
+        String role = (String) session.getAttribute("studentRole");
+
+        // Also support the existing role attribute.
+        if (role == null) {
+            role = (String) session.getAttribute("role");
+        }
+
         Object studentId = session.getAttribute("studentId");
 
-        if (!"STUDENT".equalsIgnoreCase(role)
-                || studentId == null) {
+        if (!"STUDENT".equalsIgnoreCase(role) || studentId == null) {
             return null;
         }
 
         try {
+
             Long id = Long.valueOf(studentId.toString());
+
             return studentService.getStudentById(id);
 
         } catch (RuntimeException e) {
+
             return null;
         }
     }
@@ -229,13 +252,13 @@ public class StudentController {
             return "redirect:/login";
         }
 
-        // Profile and course
+        // PROFILE AND COURSE
         model.addAttribute("student", student);
 
-        // Assigned batch
+        // ASSIGNED BATCH
         model.addAttribute("batch", student.getBatch());
 
-        // Attendance
+        // ATTENDANCE
         List<Attendance> attendanceList =
                 attendanceRepository
                 .findByStudentOrderByAttendanceDateDesc(student);
@@ -258,13 +281,14 @@ public class StudentController {
         model.addAttribute("presentCount", presentCount);
         model.addAttribute("absentCount", absentCount);
         model.addAttribute("totalAttendance", totalAttendance);
+
         model.addAttribute("attendancePercentage",
                 String.format("%.2f", attendancePercentage));
 
-        // Exams
+        // EXAMS
         model.addAttribute("examList", examRepository.findAll());
 
-        // Fees
+        // FEES
         List<Fee> feeList =
                 feeRepository.findByStudentNameIgnoreCase(
                         student.getStudentName());
@@ -273,6 +297,7 @@ public class StudentController {
         BigDecimal paidFees = BigDecimal.ZERO;
 
         for (Fee fee : feeList) {
+
             if (fee.getTotalFees() != null) {
                 totalFees = totalFees.add(fee.getTotalFees());
             }
@@ -289,15 +314,17 @@ public class StudentController {
         model.addAttribute("paidFees", paidFees);
         model.addAttribute("pendingFees", pendingFees);
 
-        // Results: no Result entity exists yet
+        // RESULTS
         model.addAttribute("resultList", Collections.emptyList());
 
+        // CURRENT SECTION
         model.addAttribute("section", section);
 
         return "studentDashboard";
     }
 
-    // OLD LINKS REDIRECT TO THE SAME DASHBOARD
+    // OLD LINKS REDIRECT TO DASHBOARD SECTIONS
+
     @GetMapping("/student/profile")
     public String studentProfile() {
         return "redirect:/student/dashboard?section=profile";
@@ -336,7 +363,9 @@ public class StudentController {
     // LOGOUT
     @GetMapping("/student/logout")
     public String studentLogout(HttpSession session) {
+
         session.invalidate();
+
         return "redirect:/login";
     }
 }
